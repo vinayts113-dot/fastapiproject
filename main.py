@@ -4,10 +4,36 @@ from database import SessionLocal,SessionMs
 from sqlalchemy import text
 import re
 from datetime import datetime
-
+from ai_module.services.gemini_service import ask_gemini
+from ai_module.services.ollama_service import generate_sql
+from schema import SQLResponse,SQLRequest
 app=FastAPI()
 db=SessionLocal()
 db1=SessionMs()
+
+@app.post("/askollama",response_model=SQLResponse)
+def ask_ola(request:SQLRequest):
+    try:
+
+        sql=generate_sql(
+            question=request.question,
+            database=request.database
+        )
+
+        return{
+            "question":request.question,
+            "sql":sql 
+        }
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=str(e)
+        )
+
+@app.get("/askgemini")
+def ask_gem():
+    response=ask_gemini("explain inventory managment in 3 sentence only")
+    return response
 
 
 @app.get("/biotrans")

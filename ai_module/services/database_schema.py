@@ -127,16 +127,30 @@ CREATE TABLE `mba_receipts` (
  
 RELATIONSHIPS:
 
-mba_receipts.student_id=mba_receipt_details.student_id
-mba_receipts.financial_year_id=mba_receipt_details.financial_year_id
+Join Conditions (ALL conditions are mandatory): 
+Table: mba_receipts->mba_receipt_details
+mba_receipts.student_id=mba_receipt_details.student_id and
+mba_receipts.financial_year_id=mba_receipt_details.financial_year_id and
 mba_receipts.receipt=mba_receipt_details.receipt
-mba_receipts.receipt=mba_issue_details.receipt_id
-mba_receipts.financial_year_id=mba_issue_details.financial_year_id
 
+Join Conditions (ALL conditions are mandatory): 
+Table: mba_receipts->mba_issue_details
+mba_receipts.receipt=mba_issue_details.receipt_id and
+mba_receipts.financial_year_id=mba_issue_details.financial_year_id and
+mba_receipts.student_id=mba_issue_details.student_id
+
+
+Join Conditions (ALL conditions are mandatory): 
+Table: mba_receipt_details->env_items_in_stores
 mba_receipt_details.env_item_id=env_items_in_stores.env_item_id
-mba_receipt_details.env_item_id=mba_issue_details.package_env_item_id
-mba_receipt_details.financial_year_id=mba_issue_details.financial_year_id
-mba_receipt_details.student_id=mba_issue_details.student_id
+
+
+Join Conditions (ALL conditions check): 
+Table: mba_receipt_details->mba_issue_details
+mba_receipt_details.env_item_id=mba_issue_details.package_env_item_id and
+mba_receipt_details.financial_year_id=mba_issue_details.financial_year_id and
+mba_receipt_details.student_id=mba_issue_details.student_id 
+
 mba_receipt_details.receipt=mba_issue_details.receipt_id
 
 mba_issue_details.env_item_id=env_items_in_stores.env_item_id

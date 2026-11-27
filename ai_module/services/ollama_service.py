@@ -23,6 +23,7 @@ prompt = ChatPromptTemplate.from_messages([
         3. Do not invent columns or tables.
         4. Generate SQL for the specified database.
         5. Return only SQL.
+        6. Use allias short name for tables while join using
     """),
 
     ("human", """

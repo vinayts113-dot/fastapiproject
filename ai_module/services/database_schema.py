@@ -125,6 +125,13 @@ CREATE TABLE `mba_receipts` (
 
 
  
+
+
+"""
+
+TBL_RELATIONSHIPS="""
+
+
 RELATIONSHIPS:
 
 Join Conditions (ALL conditions are mandatory): 
@@ -154,6 +161,5 @@ mba_receipt_details.student_id=mba_issue_details.student_id
 mba_receipt_details.receipt=mba_issue_details.receipt_id
 
 mba_issue_details.env_item_id=env_items_in_stores.env_item_id
-
 
 """

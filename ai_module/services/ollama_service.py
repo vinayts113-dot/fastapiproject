@@ -1,7 +1,7 @@
 from langchain_ollama import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
-from ai_module.services.database_schema import DB_SCHEMA
+from ai_module.services.database_schema import DB_SCHEMA,TBL_RELATIONSHIPS
 
 
 llm=ChatOllama(
@@ -42,7 +42,7 @@ sql_chain=prompt | llm | StrOutputParser()
 def generate_sql(question,database):
     result =sql_chain.invoke({
         "database":database,
-        "schema":DB_SCHEMA,
+        "schema":DB_SCHEMA + TBL_RELATIONSHIPS,
         "question":question
     })
 
